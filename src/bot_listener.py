@@ -103,12 +103,25 @@ def poll_loop() -> None:
         logger.error("TELEGRAM_BOT_TOKEN not set")
         sys.exit(1)
 
+    # Whitelist: only respond to authorized chats
+    allowed_chats_env = os.environ.get("TELEGRAM_ALLOWED_CHATS", "")
+    default_chat = os.environ.get("TELEGRAM_CHAT_ID", "")
+    allowed_chats = set()
+    if allowed_chats_env:
+        allowed_chats = {c.strip() for c in allowed_chats_env.split(",") if c.strip()}
+    if default_chat:
+        allowed_chats.add(default_chat)
+
     from .telegram_bot import send_telegram_message
 
     base_url = f"https://api.telegram.org/bot{bot_token}"
     offset = 0
 
     logger.info("Bot listener started, polling for commands...")
+    if allowed_chats:
+        logger.info("Allowed chats: %s", allowed_chats)
+    else:
+        logger.warning("No TELEGRAM_ALLOWED_CHATS set - bot will ignore all messages!")
 
     while True:
         try:
@@ -133,6 +146,11 @@ def poll_loop() -> None:
                 msg = update.get("message", {})
                 text = msg.get("text", "")
                 chat_id = str(msg.get("chat", {}).get("id", ""))
+
+                # Security: only respond to whitelisted chats
+                if allowed_chats and chat_id not in allowed_chats:
+                    logger.warning("Blocked command from unauthorized chat: %s", chat_id)
+                    continue
 
                 # Handle /help or /?
                 if text.startswith("/help") or text.startswith("/?"):
