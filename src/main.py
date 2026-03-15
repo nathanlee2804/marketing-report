@@ -18,6 +18,7 @@ from .currency_converter import get_display_rate
 from .google_ads_client import fetch_all_app_costs
 from .report_builder import build_report
 from .sheets_writer import verify_previous_day, write_report
+from .telegram_bot import send_daily_report
 
 logging.basicConfig(
     level=logging.INFO,
@@ -37,11 +38,12 @@ def load_config(config_path: str | None = None) -> dict:
         return yaml.safe_load(f)
 
 
-def run(report_date: date | None = None) -> None:
+def run(report_date: date | None = None, send_telegram: bool = False) -> None:
     """Run the daily report pipeline.
 
     Args:
-        report_date: Date to generate report for. Defaults to yesterday.
+        report_date: Date to generate report for. Defaults to today.
+        send_telegram: If True, send report to Telegram after writing to Sheets.
     """
     if report_date is None:
         report_date = date.today()
@@ -117,6 +119,14 @@ def run(report_date: date | None = None) -> None:
         logger.error("Failed to write to Google Sheets: %s", e)
         raise
 
+    # Step 6: Send Telegram report (optional)
+    if send_telegram:
+        logger.info("--- Sending Telegram report ---")
+        try:
+            send_daily_report(report_date)
+        except Exception as e:
+            logger.error("Failed to send Telegram report: %s", e)
+
     # Summary
     logger.info("=" * 60)
     logger.info("REPORT SUMMARY for %s", report_date)
@@ -146,17 +156,20 @@ def main() -> None:
     load_dotenv()
 
     report_date = None
-    if len(sys.argv) > 1:
+    send_telegram = "--telegram" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--telegram"]
+
+    if args:
         try:
-            report_date = date.fromisoformat(sys.argv[1])
+            report_date = date.fromisoformat(args[0])
         except ValueError:
             logger.error(
-                "Invalid date format: %s. Use YYYY-MM-DD.", sys.argv[1]
+                "Invalid date format: %s. Use YYYY-MM-DD.", args[0]
             )
             sys.exit(1)
 
     try:
-        run(report_date)
+        run(report_date, send_telegram=send_telegram)
     except Exception as e:
         logger.error("Report failed: %s", e, exc_info=True)
         sys.exit(1)
