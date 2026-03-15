@@ -1,0 +1,121 @@
+# ========================================
+# Google Ads - MCC Account
+# ========================================
+google_ads:
+  mcc_id: "265-985-0468"
+  currency: "VND"
+
+# ========================================
+# AdMob Accounts (all report in USD)
+# ========================================
+admob_accounts:
+  # - name: "admob_1"                       # TODO: add when token available
+  #   publisher_id: "pub-7156273402668618"
+  #   currency: "USD"
+  #   env_key: "ADMOB_CREDENTIALS_1"
+  - name: "admob_2"
+    publisher_id: "pub-1301869270837954"
+    currency: "USD"
+    env_key: "ADMOB_CREDENTIALS_2"
+  - name: "admob_3"
+    publisher_id: "pub-2468722735252798"
+    currency: "USD"
+    env_key: "ADMOB_CREDENTIALS_3"
+
+# ========================================
+# Apps - name MUST match Google Ads label exactly
+# ========================================
+apps:
+  - name: "Gun Simulator Gp v2"
+    package: "com.prank.entertainment.gun.simulator"
+    admob_app_ids:
+      admob_1: "ca-app-pub-7156273402668618~8669069378"
+
+  - name: "Human to Cat Gp"
+    package: "com.pettranslator.cattranslator.catsounds"
+    admob_app_ids:
+      admob_1: "ca-app-pub-7156273402668618~5934323968"
+
+  - name: "Text Art Gp"
+    package: "textart.textonphoto.editphoto.text"
+    admob_app_ids:
+      admob_2: "ca-app-pub-1301869270837954~3634813970"
+
+  - name: "Weather Gp"
+    package: "boom.weather.radarweather.weatherforecast.live"
+    admob_app_ids:
+      admob_3: "ca-app-pub-2468722735252798~9689152011"
+
+  - name: "Lie Detector Gp"
+    package: "boom.funnyliedetector.fingerprintscan.entertainment"
+    admob_app_ids:
+      admob_1: "ca-app-pub-7156273402668618~9297240169"
+
+  - name: "Live Wallpaper Nota"
+    package: "com.hexcode.livewallpaper"
+    admob_app_ids:
+      admob_2: "ca-app-pub-1301869270837954~6871173791"
+
+  - name: "Piano Gp"
+    package: "boom.learn.piano.keyboard88"
+    admob_app_ids:
+      admob_2: "ca-app-pub-1301869270837954~1337923004"
+
+  - name: "Voice Changer Gp"
+    package: "boom.voicechanger.editaudio.soundeffects"
+    admob_app_ids:
+      admob_1: "ca-app-pub-7156273402668618~2218957811"
+
+  - name: "BVR Gp"
+    package: "boom.bvr.recorder.pro"
+    admob_app_ids:
+      admob_2: "ca-app-pub-1301869270837954~8031142680"
+
+  - name: "Ghost Detector Gp"
+    package: "boom.ghostdetector.ghosttracker"
+    admob_app_ids:
+      admob_2: "ca-app-pub-1301869270837954~9051849421"
+
+  - name: "Find my phone Gp"
+    package: "findmyphone.byclap.whistle.phoneantithief"
+    admob_app_ids:
+      admob_2: "ca-app-pub-1301869270837954~3601109320"
+
+  - name: "Hair Clipper Gp"
+    package: "boom.hairclipper.funnyprank.haircut.sound"
+    admob_app_ids:
+      admob_1: "ca-app-pub-7156273402668618~8283139102"
+
+  - name: "Broken Screen Gp"
+    package: "boom.com.brokenscreen.prank.funny"
+    admob_app_ids: {}  # No AdMob
+
+  - name: "Car Sound Gp"
+    package: "boom.carsound.engine.simulator"
+    admob_app_ids:
+      admob_1: "ca-app-pub-7156273402668618~8631048499"
+
+  - name: "Spin Wheel Gp"
+    package: "boom.spinwheel.randompicker.funny"
+    admob_app_ids:
+      admob_2: "ca-app-pub-1301869270837954~3678351479"
+
+  - name: "MP3 Cutter Gp"
+    package: "boom.mp3.cutter.videotoaudio.edit"
+    admob_app_ids:
+      admob_2: "ca-app-pub-1301869270837954~4831692604"
+
+  - name: "Epic Battle Gp"
+    package: "com.bombsound.gunsimulator.lightsaber"
+    admob_app_ids:
+      admob_3: "ca-app-pub-2468722735252798~2458361461"
+
+  - name: "Like Wallpaper 4K"
+    package: "boom.livewallpaper.hdwallpaper.animation"
+    admob_app_ids:
+      admob_1: "ca-app-pub-7156273402668618~7147563206"
+
+  - name: "Remote TV Gp"
+    package: "boom.com.universal.tvremote.tvcontrol"
+    admob_app_ids:
+      admob_1: "ca-app-pub-7156273402668618~1793142593"

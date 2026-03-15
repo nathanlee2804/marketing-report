@@ -1,0 +1,69 @@
+name: Daily Report - Marketing Cost vs Revenue
+
+on:
+  schedule:
+    # Hourly: report for today (data updates throughout the day)
+    - cron: '0 * * * *'
+    # Daily at 8:00 AM GMT+7 (1:00 AM UTC): re-run yesterday's data for accuracy
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      report_date:
+        description: 'Report date (YYYY-MM-DD), defaults to yesterday'
+        required: false
+        type: string
+
+jobs:
+  generate-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Determine report date
+        id: date
+        run: |
+          if [ -n "${{ github.event.inputs.report_date }}" ]; then
+            echo "date=${{ github.event.inputs.report_date }}" >> $GITHUB_OUTPUT
+            echo "Running for manual date: ${{ github.event.inputs.report_date }}"
+          elif [ "${{ github.event.schedule }}" = "0 1 * * *" ]; then
+            # 8AM GMT+7 run: re-check yesterday's data
+            YESTERDAY=$(date -u -d "yesterday" +%Y-%m-%d)
+            echo "date=$YESTERDAY" >> $GITHUB_OUTPUT
+            echo "9AM GMT+7 re-run for yesterday: $YESTERDAY"
+          else
+            echo "date=" >> $GITHUB_OUTPUT
+            echo "Hourly run: defaults to today in script"
+          fi
+
+      - name: Run daily report
+        run: |
+          if [ -n "${{ steps.date.outputs.date }}" ]; then
+            python -m src.main "${{ steps.date.outputs.date }}"
+          else
+            python -m src.main
+          fi
+        env:
+          GOOGLE_ADS_DEVELOPER_TOKEN: ${{ secrets.GOOGLE_ADS_DEVELOPER_TOKEN }}
+          GOOGLE_ADS_CLIENT_ID: ${{ secrets.GOOGLE_ADS_CLIENT_ID }}
+          GOOGLE_ADS_CLIENT_SECRET: ${{ secrets.GOOGLE_ADS_CLIENT_SECRET }}
+          GOOGLE_ADS_REFRESH_TOKEN: ${{ secrets.GOOGLE_ADS_REFRESH_TOKEN }}
+          GOOGLE_ADS_LOGIN_CUSTOMER_ID: ${{ secrets.GOOGLE_ADS_LOGIN_CUSTOMER_ID }}
+          SHEETS_CREDENTIALS_JSON: ${{ secrets.SHEETS_CREDENTIALS_JSON }}
+          SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+          ADMOB_CREDENTIALS_1: ${{ secrets.ADMOB_CREDENTIALS_1 }}
+          ADMOB_CREDENTIALS_2: ${{ secrets.ADMOB_CREDENTIALS_2 }}
+          ADMOB_CREDENTIALS_3: ${{ secrets.ADMOB_CREDENTIALS_3 }}
+          ADMOB_CREDENTIALS_4: ${{ secrets.ADMOB_CREDENTIALS_4 }}
+          ADMOB_CREDENTIALS_5: ${{ secrets.ADMOB_CREDENTIALS_5 }}
